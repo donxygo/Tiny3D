@@ -228,4 +228,10 @@ def validate_S1(model, data_loader, loss_fn, epoch: int):
     
     
 if __name__ == '__main__':
-    train_S1()
+    #print("Start the first training session for S1 model...")
+    #train_S1()
+    print("First training session completed. Now starting the second training session for S1 model with pre-trained weights...")
+    train_S1(resume_from=os.path.join(CHECKPOINT_DIR, 'checkpoints_S1_1', 'best_model.pth'), load_weights_only=True)   
+
+
+

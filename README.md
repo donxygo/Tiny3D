@@ -20,11 +20,15 @@ A minimal, educational 3D shape VAE inspired by nanoGPT. Tiny3D explores vector-
 ```text
 src/                     Encoder, decoder, VAE, losses, dataset, training
 scripts/build_dataset.py Surface sampling and FCT/flux target construction
-docs/                    Architecture figures
+src/demo.ipynb           Original model exploration notebook (outputs cleared)
+scripts/demo.ipynb       Original preprocessing notebook (outputs cleared)
+docs/                    Architecture figures and original technical reports
 requirements.txt         Direct Python dependencies (not a locked environment)
 ```
 
-Datasets, checkpoints, generated meshes, logs, notebook outputs, and third-party source trees are intentionally excluded.
+The Python sources in this release are copied from the Ubuntu Tiny3D training working directory. See `docs/source-manifest.json` for file hashes and the observed dependency versions. This records the recovered working tree, not a verified snapshot of the exact code and hyperparameters used for every historical checkpoint.
+
+Datasets, checkpoints, generated meshes, logs, notebook outputs, and third-party source trees are intentionally excluded. The original Chinese/English technical reports and Tiny3D PDF report are included in `docs/`; they describe the historical experiments and are not a fresh reproduction.
 
 ## Environment
 
@@ -36,7 +40,7 @@ Then install the remaining direct dependencies:
 python -m pip install -r requirements.txt
 ```
 
-This initial release has not been verified in a fresh training environment. `requirements.txt` is not a reproduction lockfile.
+This release has not been verified in a fresh training environment. `requirements.txt` is not a reproduction lockfile. The observed Ubuntu package versions are recorded in `docs/source-manifest.json`; they may have changed since the original training.
 
 ## Data preparation
 
@@ -56,13 +60,16 @@ The script writes `datasets/ModelNet40_processed/<category>/<split>/<model>/` wi
 
 ## Training
 
-Review batch sizes and hyperparameters in `src/config.py`. Start a fresh VAE training run:
+The original Ubuntu entry point is preserved unchanged. Running `python src/train.py` loads `checkpoints/checkpoints_S1_1/best_model.pth` with `load_weights_only=True` and starts a new training session from those weights. The weights are not included, so this default entry point requires that local checkpoint.
+
+For a fresh run, review `src/config.py` and explicitly invoke the existing function from the repository root:
 
 ```bash
-python src/train.py
+cd src
+python -c "from train import train_S1; train_S1()"
 ```
 
-For programmatic resume, use `train_S1(resume_from=..., load_weights_only=...)` in `src/train.py`. Checkpoints are written under `checkpoints/`. No pretrained weights are provided.
+For programmatic resume, use `train_S1(resume_from=..., load_weights_only=...)`. New checkpoints are written under `checkpoints/checkpoints_S1/`. No training was started while preparing this release. The notebooks are historical exploratory tools and may require local paths and checkpoint selection to be adjusted.
 
 ## Limitations
 

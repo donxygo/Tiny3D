@@ -1,0 +1,26 @@
+{
+  "source": "Ubuntu-22.04 Tiny3D training working directory",
+  "scope": "Python files copied unchanged; notebook code preserved, outputs removed",
+  "checkpoint_correspondence": "Historical per-run configurations were not independently verified",
+  "files": {
+    "src/config.py": "041cbc701c679a79a3fe68f307a6a1489a2001b51f64d8a6c7f00d4636a393cb",
+    "src/dataset.py": "8894f9fe08b2fd7fe425548244a1f410a1b87066dc37ace2417891a598a58b27",
+    "src/decoder.py": "74ea2608b059c22f694ee0e6ffa619ea116492b76c4420f2ea9811b29e5dad1d",
+    "src/encoder.py": "423119c597027f261f1d87d3ea193ebc7c30866988080a7b34ac6e88a2710e62",
+    "src/loss.py": "61cf0338a9c43ecf3241d3213efdb01ed4ead3a06cb94af621b142b97bc6184e",
+    "src/modules.py": "5f5b6979c6d41c09a343370a31bdff2d58128444b9891106d138cec154813845",
+    "src/test.py": "b01d4c5a367946bec5642566ea867906a0a59de934127c73efc0bfcb3670ea84",
+    "src/train.py": "83cdcf0ba5048414591f431d35d778904a1be80eb6f5c29285075d004007713e",
+    "src/vae.py": "6e3ff7fa99f9af269471b96d0aa2b500a20e130c9187a40f63f2e35764f9a03f",
+    "scripts/build_dataset.py": "b8e019c942e19cef8132ea990e1adcd650e28e8eed9f32faaa1624f6f9c61bea"
+  },
+  "observed_environment": {
+    "torch": "2.5.1+cu124",
+    "numpy": "2.2.6",
+    "trimesh": "4.12.2",
+    "open3d": "0.19.0",
+    "atom3d": "0.1.0",
+    "faithcontour": "1.5.0"
+  },
+  "faithc_revision": "156f1047d60e95d1fdb2715731e260186ecaac07"
+}
