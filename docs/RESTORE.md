@@ -78,7 +78,13 @@ python scripts/build_dataset.py
 
 The original script invokes both `build_dataset()` and `build_flux_3()`. It generates `pu.npy`, `ps.npy`, `pv.npy`, `fct.npz` and `flux_3.npz` under `datasets/ModelNet40_processed/`. It samples 8,192 uniform and 8,192 salient points, downsamples each branch to 256 queries, and constructs level-9 (512-resolution) FCT targets. Sampling is stochastic. Read `scripts/build_dataset.log` for skipped or failed assets; the script catches per-asset errors, so a successful process exit alone does not prove completeness. Historical logs are preserved separately in the snapshot.
 
-Reserve roughly 80 GiB for raw and processed data based on the recovered installation, plus room for environment and temporary files. Preprocessing has not been rerun in full for this publication.
+The historical raw dataset contains 12,311 assets; 12,004 processed asset folders were present. The preserved preprocessing category list excludes `cone` and `person`. This is an original implementation choice, not a claim that all 40 categories were trained. Model identities and existing processed filenames are recorded in `dataset-index.json` without distributing their contents. After rebuilding, check historical file coverage with:
+
+```bash
+python scripts/check_recovery.py --check-data
+```
+
+This checks file presence, not equality of random samples or numerical target quality. Reserve roughly 80 GiB for raw and processed data based on the recovered installation, plus room for environment and temporary files. One real airplane asset passed the recovered preprocessing pipeline in the existing Ubuntu environment: uniform/salient/query sample shapes were `(8192, 3)`, `(8192, 3)`, `(512, 3)`, FCT produced 192,032 active cells and the three-axis flux target had shape `(192032, 3)`. No rebuilt dataset files were retained. Preprocessing has not been rerun in full for this publication.
 
 ## 4. Select weights and continue research
 
@@ -109,4 +115,4 @@ For a fresh run, call `train_S1()` explicitly. No training is started by cloning
 
 ## Recovery boundary
 
-Preserved exactly: archived weights, saved results and working research files. Rebuilt from external sources: Python environment and ModelNet40 preprocessing. Verified separately: file checksums, architecture compatibility and a small CPU forward. Not verified: a fresh dependency installation, complete preprocessing or renewed GPU training. Keep an independent backup if exact old dataset samples or the old operating system are required.
+Preserved exactly: archived weights, saved results and working research files. Rebuilt from external sources: Python environment and ModelNet40 preprocessing. A clean clone was restored by downloading the published GitHub assets; all original weight/result hashes matched, and all three models passed strict loading and a small CPU forward using the recovered FaithC source tree in the existing Ubuntu Python environment. This did not rely on the original Tiny3D Python sources. Verified separately: file checksums, architecture compatibility and a small CPU forward. Not verified: a fresh dependency installation, complete preprocessing or renewed GPU training. Keep an independent backup if exact old dataset samples or the old operating system are required.

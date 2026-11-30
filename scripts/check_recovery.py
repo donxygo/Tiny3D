@@ -1,6 +1,7 @@
 """Verify original artifact hashes, strict checkpoint loading and a CPU smoke forward."""
 import hashlib
 import json
+import argparse
 from pathlib import Path
 import sys
 
@@ -8,6 +9,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-data", action="store_true", help="Also check historical raw IDs and processed file presence")
+    args = parser.parse_args()
+    if args.check_data:
+        inventory = json.loads((ROOT / "docs/dataset-index.json").read_text())
+        missing = []
+        for split in inventory["splits"]:
+            relative = Path(split["category"]) / split["split"]
+            for name in split["raw_ids"]:
+                path = ROOT / "datasets/ModelNet40" / relative / (name + ".off")
+                if not path.is_file():
+                    missing.append(str(path.relative_to(ROOT)))
+            for sample in split["processed"]:
+                for name in sample["files"]:
+                    path = ROOT / "datasets/ModelNet40_processed" / relative / sample["id"] / name
+                    if not path.is_file():
+                        missing.append(str(path.relative_to(ROOT)))
+        if missing:
+            raise FileNotFoundError(f"{len(missing)} historical data files missing; first entries: {missing[:10]}")
+        print("Historical data file presence OK (contents and stochastic samples are not compared).")
     manifest = json.loads((ROOT / "docs/artifact-manifest.json").read_text())
     for record in manifest["checkpoints"] + manifest["results"]:
         path = ROOT / record["file"]
