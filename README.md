@@ -28,7 +28,23 @@ requirements.txt         Direct Python dependencies (not a locked environment)
 
 The Python sources in this release are copied from the Ubuntu Tiny3D training working directory. See `docs/source-manifest.json` for file hashes and the observed dependency versions. This records the recovered working tree, not a verified snapshot of the exact code and hyperparameters used for every historical checkpoint.
 
-Datasets, checkpoints, generated meshes, logs, notebook outputs, and third-party source trees are intentionally excluded. The original Chinese/English technical reports and Tiny3D PDF report are included in `docs/`; they describe the historical experiments and are not a fresh reproduction.
+Large artifacts are distributed through the [Ubuntu recovery release](https://github.com/donxygo/Tiny3D/releases/tag/ubuntu-recovery-v1), rather than ordinary Git history. It contains all three original checkpoints (including optimizer and scheduler state), all five saved PLY outputs, and the original research working files including the local FaithC source tree. ModelNet40 data is downloaded separately and rebuilt; it is not mirrored in this repository. The original Chinese/English technical reports and Tiny3D PDF report are included in `docs/`; they describe the historical experiments and are not a fresh reproduction.
+
+## Restore the research project
+
+See **[the full recovery guide](docs/RESTORE.md)** for environment setup, data rebuilding, artifact verification, checkpoint selection, and continuing training.
+
+```bash
+git clone https://github.com/donxygo/Tiny3D.git
+cd Tiny3D
+python3 scripts/restore_artifacts.py
+```
+
+This restores `checkpoints/`, `results/`, and the original research snapshot under `work/original-ubuntu/`. Downloads are checked against SHA-256 hashes committed with the code. It does not install dependencies, download ModelNet40, or start training.
+
+![Archived Tiny3D outputs](examples/archived-results.png)
+
+These are point-sampled previews of the original ModelNet40 surfaces and the five saved voxel outputs, not newly generated reconstructions. Each object is independently centered and scaled for display; this is not a registered geometric comparison. The archived outputs preserve the project's limitations. [One original PLY example](examples/airplane_0632_voxel.ply) is included for direct inspection; the complete results are in the release. A checkpoint-to-output correspondence has not been established.
 
 ## Environment
 
@@ -60,7 +76,7 @@ The script writes `datasets/ModelNet40_processed/<category>/<split>/<model>/` wi
 
 ## Training
 
-The original Ubuntu entry point is preserved unchanged. Running `python src/train.py` loads `checkpoints/checkpoints_S1_1/best_model.pth` with `load_weights_only=True` and starts a new training session from those weights. The weights are not included, so this default entry point requires that local checkpoint.
+The original Ubuntu entry point is preserved unchanged. Running `python src/train.py` loads `checkpoints/checkpoints_S1_1/best_model.pth` with `load_weights_only=True` and starts a new training session from those weights. Restore the weights using the recovery script below before using this entry point. If that checkpoint is absent, the original code falls back to starting from scratch.
 
 For a fresh run, review `src/config.py` and explicitly invoke the existing function from the repository root:
 
@@ -69,13 +85,13 @@ cd src
 python -c "from train import train_S1; train_S1()"
 ```
 
-For programmatic resume, use `train_S1(resume_from=..., load_weights_only=...)`. New checkpoints are written under `checkpoints/checkpoints_S1/`. No training was started while preparing this release. The notebooks are historical exploratory tools and may require local paths and checkpoint selection to be adjusted.
+For programmatic resume, use `train_S1(resume_from=..., load_weights_only=...)`. New checkpoints are written under `checkpoints/checkpoints_S1/`; keep the archived numbered runs untouched. No training was started while preparing this release. The notebooks are historical exploratory tools and may require local paths and checkpoint selection to be adjusted.
 
 ## Limitations
 
 - Flux prediction and faithful mesh recovery are open implementation/research issues.
 - `src/test.py` is a legacy exploratory script, not a validated evaluation suite; its interfaces need updating before use.
-- The release has received syntax checks, not a fresh end-to-end GPU training or reconstruction run.
+- All three checkpoints have passed strict state loading and a small CPU forward check. A fresh environment installation, complete dataset regeneration and end-to-end GPU training have not been rerun.
 - Sampling choices and continuous-flux modeling are experimental; no benchmark superiority or novelty claim is made.
 
 ## Acknowledgements

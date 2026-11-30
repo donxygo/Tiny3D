@@ -1,0 +1,105 @@
+{
+  "checkpoints": [
+    {
+      "run": "checkpoints_S1_1",
+      "file": "checkpoints/checkpoints_S1_1/best_model.pth",
+      "bytes": 217273944,
+      "sha256": "1afd4fecc16e0dd8659c2d9b6ccfb64501428d136cda50f50e7d0802eded6f62",
+      "epoch": 80,
+      "best_val_loss_dict": {
+        "total": 1.4191588083902995,
+        "active": 0.12650890350341798,
+        "anchor": 0.0007321813454230626,
+        "normal": 0.5412078857421875,
+        "flux": 0.1740381399790446,
+        "kl": 0.043820265928904215
+      },
+      "keys": [
+        "epoch",
+        "model_state_dict",
+        "optimizer_state_dict",
+        "scheduler_state_dict",
+        "best_val_loss_dict"
+      ],
+      "model_tensors": 168
+    },
+    {
+      "run": "checkpoints_S1_2",
+      "file": "checkpoints/checkpoints_S1_2/best_model.pth",
+      "bytes": 217272088,
+      "sha256": "c28baa4f82cff8e28477a1773818f3bde7deed8d27359052aa1501a406a4b01b",
+      "epoch": 50,
+      "best_val_loss_dict": {
+        "total": 1.8812110900878907,
+        "active": 0.24158838589986165,
+        "anchor": 0.0010846300671497981,
+        "normal": 0.6366182963053385,
+        "flux": 0.1936432997385661,
+        "kl": 0.007856221000353495
+      },
+      "keys": [
+        "epoch",
+        "model_state_dict",
+        "optimizer_state_dict",
+        "scheduler_state_dict",
+        "best_val_loss_dict"
+      ],
+      "model_tensors": 168
+    },
+    {
+      "run": "checkpoints_S1_3",
+      "file": "checkpoints/checkpoints_S1_3/best_model.pth",
+      "bytes": 217272088,
+      "sha256": "0ee62872cb4ff0cf9ed1a8aeb0b5cad82473266728c19c53fd7c43dd9a299315",
+      "epoch": 5,
+      "best_val_loss_dict": {
+        "total": 1.4364124298095704,
+        "active": 0.14212640126546225,
+        "anchor": 0.00082357885936896,
+        "normal": 0.5483223597208658,
+        "flux": 0.17690850893656412,
+        "kl": 0.002664696176846822
+      },
+      "keys": [
+        "epoch",
+        "model_state_dict",
+        "optimizer_state_dict",
+        "scheduler_state_dict",
+        "best_val_loss_dict"
+      ],
+      "model_tensors": 168
+    }
+  ],
+  "results": [
+    {
+      "file": "results/results_1/airplane_airplane_0628_voxel.ply",
+      "bytes": 13886800,
+      "sha256": "7649d0f76e551134a1f2b6e1941defcb174b9c53721c1122f99c15c816575d0d"
+    },
+    {
+      "file": "results/results_1/airplane_airplane_0632_voxel.ply",
+      "bytes": 9670912,
+      "sha256": "6fa115ff0551b158606137482bc8bd04d8a4aae886243fe1774308ff64250ad0"
+    },
+    {
+      "file": "results/results_1/bowl_bowl_0070_voxel.ply",
+      "bytes": 95587026,
+      "sha256": "f2a033593b112d2f41dbfe98bb9f25b4e8e0e0234e9060a3f80d663a889988ca"
+    },
+    {
+      "file": "results/results_1/plant_plant_0242_voxel.ply",
+      "bytes": 65553030,
+      "sha256": "1ac2e7db0697d176618fc760d868e78eeeb40e3c9648605ad34727d609db3645"
+    },
+    {
+      "file": "results/results_2/bowl_bowl_0065_voxel.ply",
+      "bytes": 29495778,
+      "sha256": "265465ae66a91b4e638d33d81b7ca644ea720654def864ea3f04fdbfd423a24b"
+    }
+  ],
+  "caveats": [
+    "Current config is not an independently verified per-run config snapshot.",
+    "No reliable run-to-result mapping was found; folder numbering is not proof of correspondence.",
+    "Reprocessing the dataset can change stochastic samples."
+  ]
+}

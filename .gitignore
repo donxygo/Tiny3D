@@ -20,3 +20,6 @@ third_party/
 *.ply
 .DS_Store
 Thumbs.db
+
+work/
+!examples/*.ply
